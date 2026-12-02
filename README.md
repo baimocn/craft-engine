@@ -53,6 +53,10 @@
 │       │   └── openai.yaml
 │       └── references/
 │           └── api-templates.md             # Interactions API 链式传参、长解码与 Schema 模板
+│   └── remote-p2p-compute/                  # 云端算力浏览器接管与 iroh-ssh P2P 直连技能
+│       ├── SKILL.md                         # agent-browser 终端接管、防坑回读与多机隔离 P2P 组网
+│       └── agents/
+│           └── openai.yaml
 ├── LICENSE                                  # MIT 许可证
 ├── NOTICE                                   # 开源上游致谢声明
 └── README.md

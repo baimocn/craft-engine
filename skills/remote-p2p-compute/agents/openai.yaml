@@ -1,0 +1,4 @@
+interface:
+  display_name: "云端算力 P2P 接管 (iroh-ssh)"
+  short_description: "经 agent-browser 接管魔搭/云端容器，并一键建立零跳板 iroh-ssh P2P 直连跑实验"
+  default_prompt: "用 remote-p2p-compute 接管当前浏览器里的云端算力容器，建立 iroh-ssh P2P 直连并同步运行实验。"
