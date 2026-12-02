@@ -51,15 +51,31 @@ def test_manifests_and_links() -> None:
     mp_json = json.loads((REPO_ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     assert mp_json["plugins"][0]["name"] == "craft-engine"
 
-    # 扫描 SKILL.md 与所有 references/*.md 的本地相对链接，确保零断链
-    md_files = [skill_md, *sorted((SKILL_DIR / "references").glob("*.md"))]
-    assert len(md_files) == 12, f"预期 1 个 SKILL.md + 11 个参考手册，实际共 {len(md_files)} 个"
+    # 扫描 skills/* 下全部技能的 SKILL.md 与 references/*.md 本地相对链接，确保零断链
+    skill_dirs = sorted(p for p in (REPO_ROOT / "skills").iterdir() if p.is_dir())
+    expected_skills = {"craft-engine", "g4a"}
+    assert {p.name for p in skill_dirs} >= expected_skills, f"技能目录缺失: {[p.name for p in skill_dirs]}"
+
+    md_files: list[Path] = []
+    skill_roots: set[Path] = set()
+    for sd in skill_dirs:
+        sm = sd / "SKILL.md"
+        assert sm.is_file(), f"缺少 {sm}"
+        s_raw = sm.read_text(encoding="utf-8")
+        s_m = re.match(r"^---\n(.*?)\n---\n", s_raw, re.DOTALL)
+        assert s_m, f"{sm} 缺少 YAML frontmatter"
+        assert f"name: {sd.name}" in s_m.group(1), f"{sm} name 字段与目录名 {sd.name} 不一致"
+        assert "description:" in s_m.group(1), f"{sm} 缺少 description 字段"
+        skill_roots.add(sm)
+        md_files.append(sm)
+        if (sd / "references").is_dir():
+            md_files.extend(sorted((sd / "references").glob("*.md")))
 
     link_re = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
     checked_links = 0
     for md in md_files:
         raw = md.read_text(encoding="utf-8")
-        if md != skill_md:
+        if md not in skill_roots:
             assert not raw.startswith("---\n"), f"参考手册不应保留顶层 YAML frontmatter: {md.name}"
         for hit in link_re.finditer(raw):
             rel = hit.group(1)
@@ -68,7 +84,7 @@ def test_manifests_and_links() -> None:
             target = (md.parent / rel).resolve()
             assert target.exists(), f"{md.name} 存在断链: {rel} -> {target}"
             checked_links += 1
-    print(f"[PASS] 元数据与相对链接完整性检查通过（共核验 {len(md_files)} 份文档、{checked_links} 处本地链接）")
+    print(f"[PASS] 元数据与相对链接完整性检查通过（共核验 {len(skill_dirs)} 个技能、{len(md_files)} 份文档、{checked_links} 处本地链接）")
 
 
 def test_check_prose_gate() -> None:

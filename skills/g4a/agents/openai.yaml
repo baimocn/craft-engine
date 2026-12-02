@@ -1,0 +1,4 @@
+interface:
+  display_name: "g4a · Gemini 4 三席省流编排"
+  short_description: "Neon 规划验收 + Hydrogen 窄步并行 + Carbon 长程深潜的省 Token 编排与 API 规范"
+  default_prompt: "启用 g4a 三席省流协议拆解并执行当前任务，严控上下文与思考档位开销。"

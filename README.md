@@ -47,6 +47,12 @@
 │           ├── prose-forum.md               # [M3] 社区论坛与问答回帖协议
 │           ├── prose-fiction.md             # [M3] 叙事与小说写作协议
 │           └── prose-revision.md            # [M3] 去 AI 味改稿四遍法与自检清单
+│   └── g4a/                                 # Gemini 4 三席省流编排技能 (Neon·Hydrogen·Carbon)
+│       ├── SKILL.md                         # 三席路由、思考档位压降与 HTTP 400 防坑红线
+│       ├── agents/
+│       │   └── openai.yaml
+│       └── references/
+│           └── api-templates.md             # Interactions API 链式传参、长解码与 Schema 模板
 ├── LICENSE                                  # MIT 许可证
 ├── NOTICE                                   # 开源上游致谢声明
 └── README.md

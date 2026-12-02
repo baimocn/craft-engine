@@ -18,7 +18,8 @@
       "license": "MIT",
       "source": "./",
       "skills": [
-        "./skills/craft-engine"
+        "./skills/craft-engine",
+        "./skills/g4a"
       ]
     }
   ]

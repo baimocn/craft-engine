@@ -6,12 +6,12 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SKILL_SRC="${REPO_ROOT}/skills/craft-engine"
+SKILLS_ROOT="${REPO_ROOT}/skills"
 ARCHIVE_DIR="${CRAFT_ENGINE_ARCHIVE_DIR:-${HOME}/.cache/craft-engine-archived-skills}"
 STAMP="$(date +%Y%m%d_%H%M%S)"
 
-if [[ ! -f "${SKILL_SRC}/SKILL.md" ]]; then
-  echo "[ERROR] 未找到技能入口文件: ${SKILL_SRC}/SKILL.md" >&2
+if [[ ! -d "${SKILLS_ROOT}" ]]; then
+  echo "[ERROR] 未找到技能目录: ${SKILLS_ROOT}" >&2
   exit 1
 fi
 
@@ -46,17 +46,21 @@ for dir in "${TARGET_DIRS[@]}"; do
   done
 done
 
-echo "=== 2. 挂载全局软链接 craft-engine -> ${SKILL_SRC} ==="
-for dir in "${TARGET_DIRS[@]}"; do
-  link_path="${dir}/craft-engine"
-  if [[ -L "${link_path}" ]]; then
-    rm -f "${link_path}"
-  elif [[ -e "${link_path}" ]]; then
-    dest="${ARCHIVE_DIR}/existing_craft-engine_${STAMP}"
-    mv "${link_path}" "${dest}"
-  fi
-  ln -s "${SKILL_SRC}" "${link_path}"
-  echo "  [linked] ${link_path} -> $(readlink "${link_path}")"
+echo "=== 2. 挂载仓库内全部技能软链接 (${SKILLS_ROOT}/*) ==="
+for skill_src in "${SKILLS_ROOT}"/*; do
+  [[ -f "${skill_src}/SKILL.md" ]] || continue
+  skill_name="$(basename "${skill_src}")"
+  for dir in "${TARGET_DIRS[@]}"; do
+    link_path="${dir}/${skill_name}"
+    if [[ -L "${link_path}" ]]; then
+      rm -f "${link_path}"
+    elif [[ -e "${link_path}" ]]; then
+      dest="${ARCHIVE_DIR}/existing_${skill_name}_${STAMP}"
+      mv "${link_path}" "${dest}"
+    fi
+    ln -s "${skill_src}" "${link_path}"
+    echo "  [linked] ${link_path} -> $(readlink "${link_path}")"
+  done
 done
 
 echo "=== 3. 当前四大全局技能目录状态核验 ==="
