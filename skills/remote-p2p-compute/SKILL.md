@@ -1,6 +1,6 @@
 ---
 name: remote-p2p-compute
-description: 云端无公网 GPU/CPU 算力容器浏览器接管与 P2P 直连（iroh-ssh）技能。当用户需要连接魔搭（ModelScope DSW）、AutoDL、Colab、Kaggle 等无公网 IP/无 TUN 设备的云端算力实例、通过浏览器操控网页工作台终端、建立零自有服务器依赖的 P2P SSH/rsync 通道并在远端跑实验时激活。
+description: 云端无公网 GPU/CPU 算力容器浏览器接管与 P2P 直连（iroh-ssh）技能。当用户提到「连魔搭」「连 DSW」「连 GPU」「连算力」「看我的浏览器里的实例」「网页终端跑实验」「无公网 IP 内网穿透」「P2P 直连远端」「iroh-ssh」「同步本地代码到云端容器跑实验」（覆盖 ModelScope DSW、AutoDL、Colab、Kaggle 等）时必须主动激活并按本协议执行。
 ---
 
 # 云端无公网算力浏览器接管与 P2P 直连 (`remote-p2p-compute`)
