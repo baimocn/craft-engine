@@ -1,0 +1,16 @@
+墨枢 Craft Engine — 开源致谢与许可证声明 (Third-Party Notices)
+================================================================
+
+本仓库采用 MIT 许可证发布，在方法论与部分子模块上吸收、改编并致谢以下全部采用 MIT 许可证的开源项目：
+
+1. KKKKhazix/human-writing (MIT License)
+   - 来源：https://github.com/KKKKhazix/human-writing
+   - 致谢范围：`skills/craft-engine/references/human-prose.md`、`prose-*.md` 系列文风参考及 `skills/craft-engine/scripts/check_prose.py` 基础中文活人感检查逻辑（本仓库在此基础上新增 JSON 批量多字段核验与多协议路由隔离机制）。
+
+2. KKKKhazix/khazix-skills (MIT License)
+   - 来源：https://github.com/KKKKhazix/khazix-skills
+   - 致谢范围：吸收其 `leader`（Goal+Harness 目标与护栏分离、Task 0 基线验证、公开与隐藏评分标准切分）、`hv-analysis`（纵轴演进 × 横轴格局交叉深研与信源分级）、`neat-freak`（交付洁癖与文档代码一致性反查）的设计思想，与本团队一手工程取证评测方法论融合重构为 `goal-harness.md` 与 `expert-judgment.md`。
+
+3. nidhinjs/prompt-master (MIT License)
+   - 来源：https://github.com/nidhinjs/prompt-master
+   - 致谢范围：`skills/craft-engine/references/prompt-engineering.md`、`prompt-templates.md`、`prompt-patterns.md` 的跨工具提示词编译框架与模板结构。

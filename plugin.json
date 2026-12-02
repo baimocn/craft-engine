@@ -1,0 +1,17 @@
+{
+  "name": "craft-engine",
+  "displayName": "墨枢 Craft Engine",
+  "version": "1.0.0",
+  "description": "集提示词与出题契约编译、专家级取证审阅与深度研究、中文活人感写作与去 AI 味收口于一体的单入口总控技能库，内置证据锚点与文风双门禁校验器。",
+  "author": {
+    "name": "Mingsheng Fu (baimocn)",
+    "url": "https://github.com/baimocn"
+  },
+  "homepage": "https://github.com/baimocn/craft-engine",
+  "repository": "https://github.com/baimocn/craft-engine",
+  "suggestedPrompts": [
+    "启用墨枢 M4 串联管线，先对这份代码交付物做沙箱取证审阅，再收口成零 AI 味的专家评语并跑双门禁",
+    "用墨枢 M1 Goal+Harness 协议把这段需求改写成带验收护栏与边界白名单的 Agent 提示词",
+    "用墨枢 M3 活人感协议重写这篇中文稿件，并用 check_prose.py 验到零硬伤"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "craft-engine-marketplace",
+  "owner": {
+    "name": "Mingsheng Fu (baimocn)"
+  },
+  "metadata": {
+    "description": "墨枢 (Craft Engine)：提示词与出题护栏工程 + 专家级取证审阅与深研 + 中文活人感写作与反 AI 腔三合一总控技能库",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "craft-engine",
+      "description": "单入口四协议总控技能：M1 提示词与 Goal+Harness 工程、M2 专家取证审阅与交叉深研、M3 中文活人感写作、M4 专家立骨→活人感收口串联管线。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Mingsheng Fu (baimocn)"
+      },
+      "license": "MIT",
+      "source": "./",
+      "skills": [
+        "./skills/craft-engine"
+      ]
+    }
+  ]
+}

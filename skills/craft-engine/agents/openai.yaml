@@ -1,0 +1,4 @@
+interface:
+  display_name: "墨枢 Craft Engine"
+  short_description: "提示词与长程任务书工程、专家感深度审阅研究、活人感去AI味写作三合一总控引擎"
+  default_prompt: "使用 $craft-engine 自动识别当前任务通道（提示词/任务书设计、专家审阅研究、活人感成稿或专家立骨→活人感收口），按对应协议与核验脚本交付高质量结果。"
