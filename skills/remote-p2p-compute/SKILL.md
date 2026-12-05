@@ -75,3 +75,13 @@ description: 云端无公网 GPU/CPU 算力容器浏览器接管与 P2P 直连�
    - 核对 CPU 核数 / GPU 显存（`nvidia-smi`）与剩余时长；
    - 按目标核心数设置 `OMP_NUM_THREADS` / `OPENBLAS_NUM_THREADS` / `MKL_NUM_THREADS` 防线程膨胀；
    - 长时训练建议输出重定向至持久盘日志并通过后台异步任务追踪。
+
+---
+
+## 与 `autoresearch-authoring` 的协作
+
+本技能是通用算力通道。若任务属于 **AutoResearch / Harbor 题包出题**（创建实例 → 跑 Baseline/Reference → 回收产物），出题侧的整合流程见：
+
+- `skills/autoresearch-authoring/references/gpu-provisioning.md`
+
+那份文档把「`agent-browser` 选并创建实例」与「本技能的 iroh-ssh 传输/控制」串成一条链，并补充了出题场景特有的要求（`gpu_types` 按实际卡型回填、产物回收校验器接续等）。本技能保持通用，不复制出题逻辑。

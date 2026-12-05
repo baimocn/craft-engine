@@ -92,6 +92,16 @@ description: >-
 
 > 轨迹格式与八字段模板见 `references/trajectory-schema.md`。
 
+#### 阶段 3 的算力供给（云端 GPU 实例）
+
+本 Skill 不绑死算力来源。需要租用云端 GPU 时，按 `references/gpu-provisioning.md` 走三步：
+
+1. **`agent-browser` 在浏览器里选并创建实例**：独立 session（`--session`）→ 复用登录态 → `snapshot` 现找元素 → 选显存/核数/时长 → 等就绪。**不预设卡型**，按实际拿到的卡回填 `gpu_types[1]`。
+2. **`remote-p2p-compute`（iroh-ssh）远程传文件与控制运行**：容器内 Web 终端用单行 Base64 注入部署 `iroh-ssh server --persist` → 本机拿 Endpoint ID 直连 → `rsync` 传题包、远程跑 Baseline/Reference。多机必须按 `<machine_tag>` 隔离密钥。
+3. **跑完回传产物并校验**：拉回 `optimization_evidence/`，跑 `check_artifact_recovery.py` 与 `check_quality_gates.py` 核验。
+
+> 云端实例只负责「算」；题目契约、评分协议与证据结构仍由本 Skill 的模板与校验器约束。
+
 ---
 
 ### 阶段 4 · 整理交付与证据回收
@@ -199,6 +209,7 @@ description: >-
 | `references/trajectory-schema.md` | 双轨八字段轨迹、`expert_annotation.json`、`best_method/` 要求 |
 | `references/current-policy-deltas.md` | 教程 V4 与现行验收口径的逐条差异（**开工前必读**） |
 | `references/pitfalls-from-real-repairs.md` | 从四题 26 份 FIX_REPORT 提炼的常见坑 |
+| `references/gpu-provisioning.md` | `agent-browser` 创建实例 + `iroh-ssh` 传输与控制（通用模式，不绑云厂商） |
 | `scripts/check_quality_gates.py` | 质量门槛程序化校验（读 optimization_evidence 复算 G03） |
 | `scripts/check_artifact_recovery.py` | 产物回收完整性校验（artifacts 声明 vs 实际交付 vs 证据链） |
 
