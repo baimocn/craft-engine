@@ -2,7 +2,7 @@
   "name": "craft-engine",
   "displayName": "墨枢 Craft Engine",
   "version": "1.0.0",
-  "description": "集提示词与出题契约编译、专家级取证审阅与深度研究、中文活人感写作与去 AI 味收口于一体的单入口总控技能库，内置证据锚点与文风双门禁校验器。",
+  "description": "墨枢总控技能库：craft-engine 四协议（提示词与出题契约编译 / 专家级取证审阅与深研 / 中文活人感写作 / 专家立骨→活人感收口，内置证据锚点与文风双门禁）、g4a Gemini 4 三席编排省 Token、remote-p2p-compute 云端算力浏览器接管与 iroh-ssh P2P 直连；autoresearch-authoring AutoResearch/Harbor 题包全流程出题工程（质量门槛 G01/G02/G03 与 GPU 产物回收校验）。",
   "author": {
     "name": "Mingsheng Fu (baimocn)",
     "url": "https://github.com/baimocn"

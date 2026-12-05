@@ -19,7 +19,9 @@
       "source": "./",
       "skills": [
         "./skills/craft-engine",
-        "./skills/g4a"
+        "./skills/g4a",
+        "./skills/remote-p2p-compute",
+        "./skills/autoresearch-authoring"
       ]
     }
   ]

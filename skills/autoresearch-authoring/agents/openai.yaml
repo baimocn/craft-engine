@@ -1,0 +1,4 @@
+interface:
+  display_name: "autoresearch-authoring · AutoResearch 题包出题工程"
+  short_description: "论文到 Harbor 题包全流程：质量门槛 G01/G02/G03 + GPU 产物回收完整性校验"
+  default_prompt: "按 autoresearch-authoring 四阶段流程把当前论文做成 AutoResearch 题包，先判 G01/G02/G03 质量门槛，再核验 GPU 产物回收是否完整。"

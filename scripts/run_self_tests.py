@@ -53,8 +53,12 @@ def test_manifests_and_links() -> None:
 
     # 扫描 skills/* 下全部技能的 SKILL.md 与 references/*.md 本地相对链接，确保零断链
     skill_dirs = sorted(p for p in (REPO_ROOT / "skills").iterdir() if p.is_dir())
-    expected_skills = {"craft-engine", "g4a"}
+    expected_skills = {"craft-engine", "g4a", "remote-p2p-compute", "autoresearch-authoring"}
     assert {p.name for p in skill_dirs} >= expected_skills, f"技能目录缺失: {[p.name for p in skill_dirs]}"
+    # marketplace.json 必须声明 skills/ 下的每一个技能，否则插件安装时会静默漏装
+    declared = {p.split("/")[-1] for p in mp_json["plugins"][0].get("skills", [])}
+    missing_declared = {p.name for p in skill_dirs} - declared
+    assert not missing_declared, f"marketplace.json 未声明技能: {sorted(missing_declared)}"
 
     md_files: list[Path] = []
     skill_roots: set[Path] = set()
