@@ -434,7 +434,10 @@ def read_text(path: str) -> str:
     return Path(path).read_text(encoding="utf-8")
 
 
-def _check_single_text(text: str, label: str = "") -> int:
+PROFILES = ("strict", "technical", "workplace", "casual")
+
+
+def _check_single_text(text: str, label: str = "", profile: str = "strict") -> int:
     prefix = f"[{label}] " if label else ""
     prose = mask_non_prose(text)
     total_han = han_count(prose)
@@ -445,8 +448,14 @@ def _check_single_text(text: str, label: str = "") -> int:
     failures = []
     warnings = []
 
+    allow_colons = profile in ("technical", "workplace")
+    warn_colons_only = profile == "casual"
+    skip_prose_rhythm = profile in ("workplace", "casual")
+
     quote_colons = []
-    for symbol, label in FORBIDDEN_PUNCTUATION.items():
+    for symbol, punct_label in FORBIDDEN_PUNCTUATION.items():
+        if symbol in ("：", ":") and allow_colons:
+            continue
         # 连续的破折号（如“——”）算一处，不按字符重复计数。
         matches = list(re.finditer(re.escape(symbol) + "+", prose))
         if symbol in ("：", ":"):
@@ -465,8 +474,12 @@ def _check_single_text(text: str, label: str = "") -> int:
             matches = hard
         if matches:
             lines = "、".join(str(line_number(text, match.start())) for match in matches[:8])
-            failures.append(f"{label}共 {len(matches)} 处，出现在第 {lines} 行。")
-    if quote_colons:
+            msg = f"{punct_label}共 {len(matches)} 处，出现在第 {lines} 行。"
+            if symbol in ("：", ":") and warn_colons_only:
+                warnings.append(msg + "口语短评尽量用逗号或句号自然衔接。")
+            else:
+                failures.append(msg)
+    if quote_colons and not allow_colons:
         lines = "、".join(
             str(line_number(text, match.start())) for match in quote_colons[:8]
         )
@@ -621,7 +634,7 @@ def _check_single_text(text: str, label: str = "") -> int:
         )
 
     cv_result = sentence_length_cv(prose)
-    if cv_result and cv_result[0] < 0.42:
+    if not skip_prose_rhythm and cv_result and cv_result[0] < 0.42:
         warnings.append(
             f"全文 {cv_result[1]} 个句子长度过于接近（变异系数 {cv_result[0]:.2f}）。"
             "人写的段落里十个字的句子会挨着四十个字的句子，放开几句，压短几句。"
@@ -659,7 +672,7 @@ def _check_single_text(text: str, label: str = "") -> int:
         )
 
     paragraphs = prose_paragraphs(prose)
-    if len(paragraphs) >= 10:
+    if not skip_prose_rhythm and len(paragraphs) >= 10:
         one_sentence = sum(paragraph.sentences <= 1 for paragraph in paragraphs)
         ratio = one_sentence / len(paragraphs)
         if ratio >= 0.75:
@@ -668,7 +681,7 @@ def _check_single_text(text: str, label: str = "") -> int:
             )
 
     streak = short_streak(paragraphs)
-    if streak:
+    if not skip_prose_rhythm and streak:
         first = streak[0]
         warnings.append(
             f"从第 {line_number(text, first.position)} 行起连续出现 {len(streak)} 个短促单句段，"
@@ -693,7 +706,7 @@ def _check_single_text(text: str, label: str = "") -> int:
             f"例词有 {samples}。"
         )
 
-    print(f"{prefix}汉字数 {total_han}")
+    print(f"{prefix}档位 {profile} | 汉字数 {total_han}")
     print(
         f"翻案句 {len(pivots)}，翻案腔变形 {len(semantic_pivots)}，"
         f"同构排比 {len(anaphoras)}，名词化 {len(nominalizations)}，"
@@ -725,6 +738,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="检查中文成稿的硬禁令与模型化形状")
     parser.add_argument("path", help="Markdown、文本或 JSON 文件路径。使用 - 从标准输入读取")
     parser.add_argument(
+        "--profile",
+        choices=PROFILES,
+        default="strict",
+        help="场景门禁档位：strict（默认，长文/随笔严检）、technical（技术博客/评测放行技术冒号）、workplace（职场汇报/邮件放行结构冒号与短要点）、casual（社媒/短评放宽冒号与散文鼓点）",
+    )
+    parser.add_argument(
         "--json-fields",
         help="当输入为 JSON 数组或对象时，指定要逐段及合并检查的字段名（逗号分隔，如 product_remark,process_remark,feedback）",
         default=None,
@@ -738,7 +757,7 @@ def main() -> int:
         return 2
 
     if not args.json_fields:
-        return _check_single_text(raw)
+        return _check_single_text(raw, profile=args.profile)
 
     fields = [f.strip() for f in args.json_fields.split(",") if f.strip()]
     data = json.loads(raw)
@@ -752,11 +771,11 @@ def main() -> int:
             if not val:
                 continue
             combined.append(val)
-            rc = _check_single_text(val + "\n", label=f"{item_id}.{fn}")
+            rc = _check_single_text(val + "\n", label=f"{item_id}.{fn}", profile=args.profile)
             worst_rc = max(worst_rc, rc)
     if len(combined) > 1:
         print("\n=== 合并全量字段整体节奏与禁令复核 ===")
-        rc_all = _check_single_text("\n\n".join(combined) + "\n", label="ALL_COMBINED")
+        rc_all = _check_single_text("\n\n".join(combined) + "\n", label="ALL_COMBINED", profile=args.profile)
         worst_rc = max(worst_rc, rc_all)
     return worst_rc
 

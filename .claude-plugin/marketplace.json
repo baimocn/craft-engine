@@ -4,14 +4,14 @@
     "name": "Mingsheng Fu (baimocn)"
   },
   "metadata": {
-    "description": "墨枢 (Craft Engine)：提示词与出题护栏工程 + 专家级取证审阅与深研 + 中文活人感写作与反 AI 腔三合一总控技能库",
-    "version": "1.0.0"
+    "description": "墨枢 (Craft Engine)：个人多场景中文 AI 文本优化器与写作引擎",
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "craft-engine",
-      "description": "单入口四协议总控技能：M1 提示词与 Goal+Harness 工程、M2 专家取证审阅与交叉深研、M3 中文活人感写作、M4 专家立骨→活人感收口串联管线。",
-      "version": "1.0.0",
+      "description": "个人多场景中文 AI 文本优化器：覆盖技术博客/评测、公众号/知乎长文、社媒/论坛短评、职场沟通/汇报/邮件、叙事随笔五大场景，内置按场景分级的 check_prose.py 文风门禁。",
+      "version": "2.0.0",
       "author": {
         "name": "Mingsheng Fu (baimocn)"
       },

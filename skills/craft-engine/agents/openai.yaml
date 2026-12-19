@@ -1,4 +1,4 @@
 interface:
   display_name: "墨枢 Craft Engine"
-  short_description: "提示词与长程任务书工程、专家感深度审阅研究、活人感去AI味写作三合一总控引擎"
-  default_prompt: "使用 $craft-engine 自动识别当前任务通道（提示词/任务书设计、专家审阅研究、活人感成稿或专家立骨→活人感收口），按对应协议与核验脚本交付高质量结果。"
+  short_description: "个人多场景中文 AI 文本优化器：按技术/长文/社媒/职场/叙事切换风格，去 AI 味并分级校验"
+  default_prompt: "请作为墨枢文本优化器，根据我的目标场景起草或改写这段中文，彻底去除 AI 腔并用对应档位的 check_prose.py 校验通过。"
